@@ -1,0 +1,12 @@
+# Local development: embedded PostgreSQL 16 (see LocalEmbeddedPostgresConfig), no external services.
+app:
+  jwt:
+    # DEV ONLY. Never use this key outside your own machine; production must set JWT_SECRET.
+    secret: ${JWT_SECRET:bG9jYWwtZGV2LW9ubHktc2VjcmV0LWRvLW5vdC11c2UtaW4tcHJvZHVjdGlvbi0wMTIzNDU2Nzg5}
+  local-db:
+    # 0 = pick a free port; set e.g. 54320 to connect with a SQL client while the app runs.
+    port: ${LOCAL_DB_PORT:0}
+
+logging:
+  level:
+    io.github.animusxov.dispatch: DEBUG

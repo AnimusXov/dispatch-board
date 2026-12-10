@@ -1,0 +1,7 @@
+# Bulk-loads synthetic incidents at startup for performance measurements.
+# Combine with "local": -Dspring-boot.run.profiles=local,perf
+app:
+  perf:
+    generate: true
+    agency-id: 1
+    incidents: ${PERF_INCIDENTS:1000000}

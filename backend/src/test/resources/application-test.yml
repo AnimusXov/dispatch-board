@@ -1,0 +1,7 @@
+app:
+  jwt:
+    # Test-only key.
+    secret: dGVzdC1vbmx5LXNlY3JldC1rZXktZm9yLWludGVncmF0aW9uLXRlc3RzLTAxMjM0NTY3ODk=
+logging:
+  level:
+    io.zonky.test: WARN

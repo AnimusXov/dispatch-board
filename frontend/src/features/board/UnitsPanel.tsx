@@ -67,70 +67,72 @@ export function UnitsPanel({ onOpenIncident }: Props) {
         </div>
       )}
       {units && (
-        <table className="grid units__table">
-          <caption className="visually-hidden">Units and their status</caption>
-          <thead>
-            <tr>
-              <th scope="col">Unit</th>
-              <th scope="col">Status</th>
-              <th scope="col">Incident</th>
-              <th scope="col">
-                <span className="visually-hidden">Actions</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {units.map((unit) => {
-              const own = user.unitId === unit.id;
-              const allowed = canChangeUnitStatus(user, unit);
-              const pending = setStatus.isPending && setStatus.variables?.unit.id === unit.id;
-              return (
-                <tr
-                  key={unit.id}
-                  data-testid={`unit-row-${unit.callSign}`}
-                  className={own ? 'is-own' : undefined}
-                >
-                  <th scope="row" className="mono">
-                    {unit.callSign}
-                    {own && <span className="own-tag">you</span>}
-                  </th>
-                  <td>
-                    <UnitStatusChip status={unit.status} />
-                  </td>
-                  <td>
-                    {unit.incidentId != null && unit.incidentNumber ? (
-                      <button
-                        type="button"
-                        className="link-btn mono"
-                        onClick={() => onOpenIncident(unit.incidentId!)}
-                      >
-                        {unit.incidentNumber}
-                      </button>
-                    ) : (
-                      <span className="muted">—</span>
-                    )}
-                  </td>
-                  <td className="num">
-                    {allowed && (
-                      <MenuButton
-                        label={`Change status of ${unit.callSign}`}
-                        disabled={pending}
-                        items={UNIT_STATUSES.map((s) => ({
-                          value: s,
-                          label: unitStatusLabel(s),
-                          disabled: s === unit.status,
-                        }))}
-                        onSelect={(status) => setStatus.mutate({ unit, status })}
-                      >
-                        {pending ? 'Saving…' : 'Status ▾'}
-                      </MenuButton>
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <div className="units__scroll">
+          <table className="grid units__table">
+            <caption className="visually-hidden">Units and their status</caption>
+            <thead>
+              <tr>
+                <th scope="col">Unit</th>
+                <th scope="col">Status</th>
+                <th scope="col">Incident</th>
+                <th scope="col">
+                  <span className="visually-hidden">Actions</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {units.map((unit) => {
+                const own = user.unitId === unit.id;
+                const allowed = canChangeUnitStatus(user, unit);
+                const pending = setStatus.isPending && setStatus.variables?.unit.id === unit.id;
+                return (
+                  <tr
+                    key={unit.id}
+                    data-testid={`unit-row-${unit.callSign}`}
+                    className={own ? 'is-own' : undefined}
+                  >
+                    <th scope="row" className="mono">
+                      {unit.callSign}
+                      {own && <span className="own-tag">you</span>}
+                    </th>
+                    <td>
+                      <UnitStatusChip status={unit.status} />
+                    </td>
+                    <td>
+                      {unit.incidentId != null && unit.incidentNumber ? (
+                        <button
+                          type="button"
+                          className="link-btn mono"
+                          onClick={() => onOpenIncident(unit.incidentId!)}
+                        >
+                          {unit.incidentNumber}
+                        </button>
+                      ) : (
+                        <span className="muted">—</span>
+                      )}
+                    </td>
+                    <td className="num">
+                      {allowed && (
+                        <MenuButton
+                          label={`Change status of ${unit.callSign}`}
+                          disabled={pending}
+                          items={UNIT_STATUSES.map((s) => ({
+                            value: s,
+                            label: unitStatusLabel(s),
+                            disabled: s === unit.status,
+                          }))}
+                          onSelect={(status) => setStatus.mutate({ unit, status })}
+                        >
+                          {pending ? 'Saving…' : 'Status ▾'}
+                        </MenuButton>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
     </section>
   );

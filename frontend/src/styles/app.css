@@ -543,7 +543,8 @@ textarea {
 
 .board {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
+  /* The units column is as wide as its table, so the status buttons are never cut off */
+  grid-template-columns: minmax(0, 1fr) minmax(380px, max-content);
   gap: 8px;
   height: 100%;
   padding: 8px;
@@ -689,6 +690,10 @@ textarea {
 .incidents__row.is-new {
   animation: flash 1.2s ease-in-out 3;
 }
+.incidents .link-btn,
+.incidents .num {
+  white-space: nowrap;
+}
 .incidents__address {
   max-width: 320px;
   overflow: hidden;
@@ -699,9 +704,11 @@ textarea {
 .units {
   overflow: hidden;
 }
-.units__table {
-  display: block;
+.units__scroll {
+  flex: 1;
+  min-height: 0;
   overflow: auto;
+  scrollbar-gutter: stable;
 }
 .units__table th,
 .units__table td {
@@ -1040,13 +1047,46 @@ textarea {
   }
 }
 
-@media (max-width: 960px) {
+/* Not enough room for both panels side by side: stack them */
+@media (max-width: 1100px) {
   .board {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) 280px;
   }
+}
+
+@media (max-width: 960px) {
   .topbar__agency,
   .topbar__name {
     display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    gap: 10px;
+    padding: 0 8px;
+  }
+  .topbar__title,
+  .topbar__user {
+    display: none;
+  }
+  .topbar__right {
+    gap: 8px;
+  }
+  .topbar .btn,
+  .topbar__nav a {
+    white-space: nowrap;
+  }
+  .units__table th,
+  .units__table td {
+    padding-inline: 7px;
+  }
+  .bell__panel {
+    position: fixed;
+    top: calc(var(--header-h) + 8px);
+    left: 8px;
+    right: 8px;
+    width: auto;
   }
 }

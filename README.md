@@ -68,7 +68,7 @@ cd backend && mvn -B clean verify   # 37 unit tests + 53 integration tests on a 
 cd frontend && npm test             # 50 tests (Vitest + React Testing Library + MSW)
 ```
 
-GitHub Actions runs both test suites, plus the linter and the production build, on every push.
+GitHub Actions runs both test suites, plus the linter and the production build, on every push. It also builds the Docker images, starts the Compose stack and checks login, the incident list and the WebSocket connection.
 
 ## Performance
 
